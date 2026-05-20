@@ -1,0 +1,365 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #05070d;
+  color: #e8e2d2;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+.page {
+  min-height: 100vh;
+  background-color: #05070d;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+
+.app-container {
+  width: 980px;
+  min-height: 720px;
+  background-color: #090c13;
+  border-radius: 8px;
+  padding: 18px 22px;
+  position: relative;
+}
+
+/* 상단 영역 */
+.header {
+  display: grid;
+  grid-template-columns: 1fr 280px 40px;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: 1px;
+  color: #e6decd;
+}
+
+/* 검색창 */
+.search-area {
+  width: 260px;
+  height: 32px;
+  position: relative;
+}
+
+.search-area input {
+  width: 100%;
+  height: 100%;
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid #9ca3af;
+  outline: none;
+  color: #f2eadb;
+  font-size: 14px;
+  text-align: center;
+  padding: 0 28px 4px 8px;
+}
+
+.search-area input::placeholder {
+  color: #d1d5db;
+}
+
+.search-area span {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  font-size: 18px;
+  color: #d1d5db;
+}
+
+/* 오른쪽 메뉴 버튼 */
+.menu-button {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background-color: transparent;
+  color: transparent;
+  cursor: pointer;
+  position: relative;
+}
+
+.menu-button::before {
+  content: "☰";
+  color: #d1d5db;
+  font-size: 26px;
+  position: absolute;
+  left: 2px;
+  top: 0;
+}
+
+/* 필터 영역 */
+.filter-area {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.filter-area select {
+  width: 96px;
+  height: 34px;
+  border: 1px solid #b7bdc8;
+  border-radius: 999px;
+  background-color: transparent;
+  color: #e8e2d2;
+  font-size: 14px;
+  text-align: center;
+  padding: 0 12px;
+  outline: none;
+  cursor: pointer;
+}
+
+.filter-area select option {
+  background-color: #151922;
+  color: #e8e2d2;
+}
+
+/* 메인 레이아웃 */
+.main {
+  display: grid;
+  grid-template-columns: 1fr 250px;
+  gap: 42px;
+  align-items: start;
+}
+
+/* 로딩, 에러 문구 */
+.main > p {
+  grid-column: 1 / -1;
+  margin: 0 0 12px;
+  color: #e8e2d2;
+  font-size: 14px;
+}
+
+/* 영화 카드 영역 */
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+/* 영화 카드 */
+.movie-card {
+  min-height: 150px;
+  background-color: #171b24;
+  border-radius: 12px;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 1fr 88px;
+  gap: 14px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+}
+
+.movie-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.movie-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.movie-title-row h2 {
+  margin: 0;
+  color: #f0e8d7;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.movie-title-row span {
+  color: #f5d77b;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.description {
+  margin: 0;
+  color: #d6d0c2;
+  font-size: 12px;
+  line-height: 1.45;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.movie-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.movie-bottom p {
+  margin: 0;
+  color: #cfc8b8;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.movie-bottom button {
+  min-width: 52px;
+  height: 22px;
+  border: none;
+  border-radius: 5px;
+  background-color: #727783;
+  color: #f4efe4;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.movie-bottom button:hover {
+  background-color: #8a909c;
+}
+
+/* 포스터 */
+.poster {
+  width: 88px;
+  height: 118px;
+  border: 1px solid #7c8494;
+  border-radius: 9px;
+  overflow: hidden;
+  background-color: #10141c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.poster-circle {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 1px solid #5d6573;
+  background-color: #202632;
+  color: #e8e2d2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+}
+
+/* Wish List 영역 - App.jsx에서 className이 없어서 마지막 section으로 잡음 */
+.main > section:last-child {
+  width: 250px;
+  min-height: 520px;
+  background-color: #1b202a;
+  border-radius: 10px;
+  padding: 18px 16px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+}
+
+.main > section:last-child h2 {
+  margin: 0 0 18px;
+  color: #f0e8d7;
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.main > section:last-child p {
+  margin: 0;
+  color: #cfc8b8;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.main > section:last-child div {
+  width: 100%;
+  min-height: 34px;
+  background-color: #121722;
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  color: #e8e2d2;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.main > section:last-child div span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.main > section:last-child div button {
+  border: none;
+  border-radius: 5px;
+  background-color: #656b76;
+  color: #f4efe4;
+  font-size: 11px;
+  padding: 4px 7px;
+  cursor: pointer;
+}
+
+.main > section:last-child div button:hover {
+  background-color: #7f8794;
+}
+
+/* 하단 */
+.footer {
+  margin-top: 34px;
+  display: flex;
+  justify-content: space-between;
+  color: #d8d0c0;
+  font-size: 12px;
+  letter-spacing: 0.6px;
+}
+
+/* 반응형 */
+@media (max-width: 900px) {
+  .app-container {
+    width: 100%;
+  }
+
+  .header {
+    grid-template-columns: 1fr;
+  }
+
+  .search-area {
+    width: 100%;
+  }
+
+  .main {
+    grid-template-columns: 1fr;
+  }
+
+  .movie-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .main > section:last-child {
+    width: 100%;
+  }
+
+  .movie-card {
+    grid-template-columns: 1fr 90px;
+  }
+}
